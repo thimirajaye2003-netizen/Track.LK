@@ -62,7 +62,7 @@ $totalDrivers = $stmt->fetchColumn();
             <a href="dashboard.php" class="active">
                 Dashboard
             </a>
-            <a href="#buses">Manage Buses</a>
+            <a href="buses.php">Manage Buses</a>
             <a href="#drivers">Manage Drivers</a>
             <a href="#trips">Trip Management</a>
             <a href="#tracking">GPS Tracking</a>
