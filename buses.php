@@ -126,7 +126,7 @@ function e($value) {
             Manage Buses
         </a>
 
-        <a href="dashboard.php#drivers">Manage Drivers</a>
+       <a href="drivers.php">Manage Drivers</a>
         <a href="dashboard.php#trips">Trip Management</a>
         <a href="dashboard.php#tracking">GPS Tracking</a>
         <a href="dashboard.php#maintenance">Maintenance</a>

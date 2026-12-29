@@ -32,13 +32,11 @@ $stmt = $conn->prepare(
 $stmt->execute([$ownerId]);
 $activeBuses = $stmt->fetchColumn();
 
-// Count drivers assigned to owner's buses
+// Count all drivers belonging to the owner
 $stmt = $conn->prepare(
-    "SELECT COUNT(DISTINCT d.driver_id)
-     FROM drivers d
-     INNER JOIN buses b
-       ON d.assigned_bus_id = b.bus_id
-     WHERE b.owner_id = ?"
+    "SELECT COUNT(*)
+     FROM drivers
+     WHERE owner_id = ?"
 );
 $stmt->execute([$ownerId]);
 $totalDrivers = $stmt->fetchColumn();
@@ -63,7 +61,7 @@ $totalDrivers = $stmt->fetchColumn();
                 Dashboard
             </a>
             <a href="buses.php">Manage Buses</a>
-            <a href="#drivers">Manage Drivers</a>
+           <a href="drivers.php">Manage Drivers</a>
             <a href="#trips">Trip Management</a>
             <a href="#tracking">GPS Tracking</a>
             <a href="#maintenance">Maintenance</a>
@@ -102,7 +100,7 @@ $totalDrivers = $stmt->fetchColumn();
             </div>
 
             <div class="card">
-                <h3>Assigned Drivers</h3>
+                <h3>Total Drivers</h3>
                 <div class="number">
                     <?= $totalDrivers ?>
                 </div>
@@ -124,7 +122,9 @@ $totalDrivers = $stmt->fetchColumn();
 
         <section class="panel" id="buses">
             <h2>Bus Management</h2>
-            <p>Bus management will be added in Step 8.</p>
+            <p>Manage your registered buses and fleet details.</p>
+
+<a href="buses.php">Manage Buses →</a>
         </section>
 
         <section class="panel" id="drivers">
