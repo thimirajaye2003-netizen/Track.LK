@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 78" role="img" aria-labelledby="title desc">
+  <title id="title">Track.LK</title>
+  <desc id="desc">Track.LK fleet tracking logo with a route and bus mark.</desc>
+  <defs>
+    <linearGradient id="route" x1="8" y1="8" x2="62" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#6ee7d2"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="bus" x1="16" y1="20" x2="60" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  </defs>
+  <g transform="translate(4 5)">
+    <path d="M10 54c2-8 7-12 15-12 7 0 10 3 15 3 8 0 13-5 16-14" fill="none" stroke="url(#route)" stroke-linecap="round" stroke-width="5" stroke-dasharray="1 8"/>
+    <path d="M13 30V20c0-4 3-7 7-7h23c6 0 10 4 12 9l5 13v13H12V34c0-2 0-3 1-4Z" fill="url(#bus)"/>
+    <path d="M20 18h22c3 0 5 2 6 5l2 7H20V18Z" fill="#10233b"/>
+    <path d="M14 35h42v8H14z" fill="#dffbfa" opacity=".95"/>
+    <path d="M17 37h12v4H17zm17 0h17v4H34z" fill="#1e3a5f"/>
+    <path d="M19 50a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm31 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" fill="#0b1426" stroke="#b8f5e9" stroke-width="2"/>
+    <path d="M9 59h50" stroke="#56d9c6" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+  </g>
+  <text x="82" y="52" fill="#f1f8ff" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" letter-spacing=".2">Track<tspan fill="#68e1ce">.LK</tspan></text>
+</svg>

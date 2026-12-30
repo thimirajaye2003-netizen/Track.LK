@@ -1,0 +1,15 @@
+Track.LK local setup
+
+1. Start Apache and MySQL in the XAMPP Control Panel.
+2. Open phpMyAdmin and select the database named in config/db.php.
+3. Import database/tracklk_modules.sql into that database.
+   This creates the trips, maintenance_records and driver_locations tables.
+   It does not modify the existing users, buses or drivers tables.
+4. Open http://localhost/tracklk/ and sign in as an owner.
+5. Add buses and drivers, then use Trip Management and Maintenance.
+6. For GPS, sign in with a driver account on a device with location enabled,
+   open Driver Portal and press Start location sharing. The driver can stop it
+   at any time. The owner sees only the latest saved coordinate.
+
+Browser location access requires localhost or HTTPS. For a phone to send
+location over the internet, the site must later be deployed with HTTPS.

@@ -194,6 +194,316 @@ function e($value) {
     margin-bottom: 20px;
 }
 
+
+/* =================================
+   TRACK.LK DRIVER PAGE DARK THEME
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 80% 10%,
+            rgba(37, 99, 235, 0.25), transparent 40%),
+        radial-gradient(ellipse at 10% 90%,
+            rgba(124, 58, 237, 0.20), transparent 40%),
+        linear-gradient(135deg,
+            #071426, #101b35 55%, #111827);
+
+    background-attachment: fixed;
+    color: #e2e8f0;
+}
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed !important;
+    width: 250px !important;
+    height: 100vh !important;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    background: rgba(7, 20, 38, 0.95);
+    border-right: 1px solid rgba(148,163,184,0.15);
+    z-index: 10;
+}
+
+.logo {
+    color: #60a5fa !important;
+    font-size: 28px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #cbd5e1;
+    padding: 14px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: white;
+    background: linear-gradient(90deg,
+        #2563eb, #4f46e5);
+}
+
+/* Main */
+
+.main {
+    width: calc(100% - 250px) !important;
+    min-width: 0;
+    margin-left: 250px !important;
+    padding: 30px 35px !important;
+}
+
+.topbar {
+    background: rgba(30,41,59,0.75);
+    border: 1px solid rgba(148,163,184,0.15);
+    padding: 22px 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.topbar h1 {
+    color: white;
+    margin: 0;
+}
+
+/* Driver Cards */
+
+.driver-cards {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.driver-card {
+    background: rgba(30,41,59,0.78);
+    border: 1px solid rgba(148,163,184,0.15);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.driver-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(96,165,250,0.5);
+}
+
+.driver-card h3 {
+    color: #cbd5e1;
+}
+
+.driver-number {
+    color: #60a5fa;
+}
+
+/* Panel */
+
+.panel {
+    background: rgba(30,41,59,0.78);
+    border: 1px solid rgba(148,163,184,0.15);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.panel h2 {
+    color: #93c5fd;
+}
+
+.panel p {
+    color: #cbd5e1;
+}
+
+/* Add Button */
+
+.add-btn {
+    display: inline-block;
+    background: linear-gradient(90deg,
+        #2563eb, #4f46e5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.add-btn:hover {
+    box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+}
+
+/* Table */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.driver-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    color: #e2e8f0;
+}
+
+.driver-table th,
+.driver-table td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148,163,184,0.15);
+}
+
+.driver-table th {
+    background: #172b49;
+    color: #93c5fd;
+    white-space: nowrap;
+}
+
+.driver-table td {
+    color: #cbd5e1;
+}
+
+.driver-table tbody tr {
+    background: rgba(15,23,42,0.35);
+}
+
+.driver-table tbody tr:hover {
+    background: rgba(37,99,235,0.12);
+}
+
+/* Assigned Status */
+
+.assigned {
+    background: rgba(22,163,74,0.18);
+    color: #86efac;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.unassigned {
+    background: rgba(217,119,6,0.18);
+    color: #fcd34d;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+/* Action Buttons */
+
+.action-link {
+    display: inline-block;
+    color: #60a5fa;
+    background: rgba(37,99,235,0.15);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 3px;
+}
+
+.action-link:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.delete-form {
+    display: inline-block;
+    margin: 3px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* Messages */
+
+.success-message {
+    background: rgba(22,163,74,0.15);
+    color: #86efac;
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 13px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.error-message {
+    background: rgba(220,38,38,0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(248,113,113,0.3);
+    padding: 13px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .driver-cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 18px !important;
+    }
+
+    .driver-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+
     </style>
 
 </head>
@@ -202,7 +512,7 @@ function e($value) {
 
 <aside class="sidebar">
 
-    <h2 class="logo">Track.LK</h2>
+    <h2 class="logo"><img class="brand-image" src="assets/images/tracklk-logo.svg" alt="Track.LK"></h2>
 
     <nav>
 
@@ -218,19 +528,19 @@ function e($value) {
             Manage Drivers
         </a>
 
-        <a href="dashboard.php#trips">
+        <a href="trips.php">
             Trip Management
         </a>
 
-        <a href="dashboard.php#tracking">
+        <a href="tracking.php">
             GPS Tracking
         </a>
 
-        <a href="dashboard.php#maintenance">
+        <a href="maintenance.php">
             Maintenance
         </a>
 
-        <a href="dashboard.php#reports">
+        <a href="reports.php">
             Reports
         </a>
 

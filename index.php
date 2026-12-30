@@ -1,3 +1,7 @@
+<?php
+header("Location: login.php");
+exit;
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,9 +15,5 @@
     <h2>Bus Fleet Tracking and Management System</h2>
 
     <p>My first PHP project is working!</p>
-
-    <?php
-        echo "PHP is running successfully!";
-    ?>
 </body>
 </html>

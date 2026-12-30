@@ -76,6 +76,33 @@ try {
         );
     }
 
+    // Keep trip history intact; reassign or remove trips first.
+    if ($conn->query("SHOW TABLES LIKE 'trips'")->fetchColumn()) {
+        $stmt = $conn->prepare(
+            "SELECT COUNT(*)
+             FROM trips
+             WHERE driver_id = ?
+               AND owner_id = ?"
+        );
+        $stmt->execute([$driverId, $ownerId]);
+
+        if ((int)$stmt->fetchColumn() > 0) {
+            throw new DomainException(
+                "This driver has trip records. Reassign or delete those trips first."
+            );
+        }
+    }
+
+    // Remove the last known location when the driver account is removed.
+    if ($conn->query("SHOW TABLES LIKE 'driver_locations'")->fetchColumn()) {
+        $stmt = $conn->prepare(
+            "DELETE FROM driver_locations
+             WHERE driver_id = ?
+               AND owner_id = ?"
+        );
+        $stmt->execute([$driverId, $ownerId]);
+    }
+
     $driverUserId = $driver["user_id"];
 
     // Delete from drivers table
@@ -123,7 +150,11 @@ try {
 
     error_log($ex->getMessage());
 
-    if ($ex instanceof PDOException &&
+    if ($ex instanceof DomainException) {
+
+        $_SESSION["driver_error"] = $ex->getMessage();
+
+    } elseif ($ex instanceof PDOException &&
         (string)$ex->getCode() === "23000") {
 
         $_SESSION["driver_error"] =

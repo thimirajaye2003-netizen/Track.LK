@@ -42,6 +42,41 @@ if (!$busId || $busId <= 0) {
 
 try {
 
+    $stmt = $conn->prepare(
+        "SELECT COUNT(*) FROM drivers WHERE assigned_bus_id = ? AND owner_id = ?"
+    );
+    $stmt->execute([$busId, $ownerId]);
+    if ((int)$stmt->fetchColumn() > 0) {
+        $_SESSION["error"] = "Unassign this bus from its drivers before deleting it.";
+        header("Location: buses.php");
+        exit;
+    }
+
+    $tripCount = 0;
+    if ($conn->query("SHOW TABLES LIKE 'trips'")->fetchColumn()) {
+        $stmt = $conn->prepare(
+            "SELECT COUNT(*) FROM trips WHERE bus_id = ? AND owner_id = ?"
+        );
+        $stmt->execute([$busId, $ownerId]);
+        $tripCount = (int)$stmt->fetchColumn();
+    }
+
+    $maintenanceCount = 0;
+    if ($conn->query("SHOW TABLES LIKE 'maintenance_records'")->fetchColumn()) {
+        $stmt = $conn->prepare(
+            "SELECT COUNT(*) FROM maintenance_records WHERE bus_id = ? AND owner_id = ?"
+        );
+        $stmt->execute([$busId, $ownerId]);
+        $maintenanceCount = (int)$stmt->fetchColumn();
+    }
+
+    if ($tripCount > 0 || $maintenanceCount > 0) {
+        $_SESSION["error"] =
+            "This bus has trip or maintenance records. Remove those records first.";
+        header("Location: buses.php");
+        exit;
+    }
+
     // Delete only the owner's bus
     $stmt = $conn->prepare(
         "DELETE FROM buses

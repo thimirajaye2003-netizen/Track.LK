@@ -4,7 +4,7 @@ session_start();
 require_once "config/db.php";
 
 if (isset($_SESSION["user_id"])) {
-    header("Location: dashboard.php");
+    header("Location: " . (($_SESSION["role"] ?? "") === "driver" ? "driver_portal.php" : "dashboard.php"));
     exit;
 }
 
@@ -23,18 +23,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user["password"])) {
-
-        if ($user["role"] !== "owner") {
-            $error = "This login is for bus owners only.";
-        } else {
+        if (in_array($user["role"], ["owner", "driver"], true)) {
             session_regenerate_id(true);
 
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["name"] = $user["full_name"];
             $_SESSION["role"] = $user["role"];
 
-            header("Location: dashboard.php");
+            header("Location: " . ($user["role"] === "driver" ? "driver_portal.php" : "dashboard.php"));
             exit;
+        } else {
+            $error = "This account cannot use this login.";
         }
 
     } else {

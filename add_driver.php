@@ -34,9 +34,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $fullName = trim($_POST["full_name"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
+
     $license = strtoupper(trim(
         $_POST["license_number"] ?? ""
     ));
+
     $phone = trim($_POST["phone"] ?? "");
     $token = $_POST["csrf_token"] ?? "";
 
@@ -138,6 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -152,59 +155,195 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <style>
 
-        .form-box {
-            max-width: 650px;
-            background: white;
-            padding: 30px;
-            margin-top: 25px;
-            border-radius: 12px;
-        }
-
-        .form-box label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .form-box input {
-            width: 100%;
+        * {
             box-sizing: border-box;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #cbd5e1;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .sidebar {
+            background: #111c31 !important;
+            border-right: 1px solid #26354e;
+        }
+
+        .logo {
+            color: #60a5fa !important;
+            padding: 20px;
+            font-size: 25px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            color: #a8b6cc !important;
+            padding: 14px 20px;
+            text-decoration: none;
             border-radius: 8px;
+            margin: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #1e3a5f !important;
+            color: #60a5fa !important;
+        }
+
+        .main {
+            background: #0b1120;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: #111c31 !important;
+            padding: 20px 25px;
+            border: 1px solid #26354e;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #f1f5f9;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .form-box {
+            max-width: 700px;
+            background: #111c31;
+            padding: 35px;
+            margin: 0 auto;
+            border: 1px solid #26354e;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-box h2 {
+            color: #f1f5f9;
+            font-size: 23px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .form-box p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            font-weight: 600;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            background: #0b1120;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+            border-radius: 9px;
             font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .password-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: -15px;
+            margin-bottom: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
         }
 
         .save-btn {
-            background: #2563eb;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
             color: white;
-            padding: 12px 25px;
+            padding: 13px 28px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
             font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
         }
 
         .save-btn:hover {
-            background: #1d4ed8;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            transform: translateY(-2px);
         }
 
         .cancel-btn {
             display: inline-block;
-            background: #e2e8f0;
-            color: #334155;
-            padding: 12px 25px;
-            border-radius: 8px;
+            background: #26354e;
+            color: #cbd5e1;
+            padding: 13px 28px;
+            border-radius: 9px;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #334155;
+            color: white;
         }
 
         .error {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            color: #fca5a5 !important;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 768px) {
+
+            .main {
+                padding: 15px;
+            }
+
+            .form-box {
+                padding: 22px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .cancel-btn {
+                text-align: center;
+                width: 100%;
+            }
         }
 
     </style>
@@ -215,7 +354,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <aside class="sidebar">
 
-    <h2 class="logo">Track.LK</h2>
+    <h2 class="logo"><img class="brand-image" src="assets/images/tracklk-logo.svg" alt="Track.LK"></h2>
 
     <nav>
 
@@ -227,19 +366,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             Manage Drivers
         </a>
 
-        <a href="dashboard.php#trips">
+        <a href="trips.php">
             Trip Management
         </a>
 
-        <a href="dashboard.php#tracking">
+        <a href="tracking.php">
             GPS Tracking
         </a>
 
-        <a href="dashboard.php#maintenance">
+        <a href="maintenance.php">
             Maintenance
         </a>
 
-        <a href="dashboard.php#reports">
+        <a href="reports.php">
             Reports
         </a>
 
@@ -271,71 +410,91 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <form method="POST">
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="<?= e($_SESSION["csrf_token"]) ?>">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= e($_SESSION["csrf_token"]) ?>"
+            >
 
             <label for="full_name">Full Name</label>
 
-            <input type="text"
-                   id="full_name"
-                   name="full_name"
-                   placeholder="Kamal Perera"
-                   value="<?= e($fullName ?? "") ?>"
-                   maxlength="100"
-                   required>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="Kamal Perera"
+                value="<?= e($fullName ?? "") ?>"
+                maxlength="100"
+                required
+            >
 
             <label for="email">Email Address</label>
 
-            <input type="email"
-                   id="email"
-                   name="email"
-                   placeholder="kamal@example.com"
-                   value="<?= e($email ?? "") ?>"
-                   maxlength="100"
-                   required>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="kamal@example.com"
+                value="<?= e($email ?? "") ?>"
+                maxlength="100"
+                required
+            >
 
             <label for="password">Password</label>
 
-            <input type="password"
-                   id="password"
-                   name="password"
-                   placeholder="Minimum 8 characters"
-                   minlength="8"
-                   maxlength="72"
-                   autocomplete="new-password"
-                   required>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                required
+            >
+
+            <div class="password-note">
+                Password must contain at least 8 characters.
+            </div>
 
             <label for="license_number">
                 License Number
             </label>
 
-            <input type="text"
-                   id="license_number"
-                   name="license_number"
-                   placeholder="B1234567"
-                   value="<?= e($license ?? "") ?>"
-                   maxlength="50"
-                   required>
+            <input
+                type="text"
+                id="license_number"
+                name="license_number"
+                placeholder="B1234567"
+                value="<?= e($license ?? "") ?>"
+                maxlength="50"
+                required
+            >
 
             <label for="phone">Phone Number</label>
 
-            <input type="tel"
-                   id="phone"
-                   name="phone"
-                   placeholder="0771234567"
-                   value="<?= e($phone ?? "") ?>"
-                   pattern="07[0-9]{8}"
-                   maxlength="10"
-                   required>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="0771234567"
+                value="<?= e($phone ?? "") ?>"
+                pattern="07[0-9]{8}"
+                maxlength="10"
+                required
+            >
 
-            <button type="submit" class="save-btn">
-                Register Driver
-            </button>
+            <div class="form-actions">
 
-            <a href="drivers.php" class="cancel-btn">
-                Cancel
-            </a>
+                <button type="submit" class="save-btn">
+                    + Register Driver
+                </button>
+
+                <a href="drivers.php" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
 
         </form>
 
